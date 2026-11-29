@@ -63,13 +63,13 @@ import ez from '@slnknrr/type-ez';                        // one frozen object w
 import { isMap, kindOf } from '@slnknrr/type-ez';         // or named imports — tree-shakeable
 ```
 
-Requirements: **Node ≥ 20**, ESM only. `@slnknrr/type-im` ≥ 1.0.0 is the single dependency and is installed with the package. Works in any browser; in Node, Deno and Bun the host's `util.types` sharpens the brands where pure JavaScript would have to throw an exception to find out.
+Requirements: **Node ≥ 20**, ESM only. `@slnknrr/type-im` ≥ 1.2.0 is the single dependency and is installed with the package. Works in any browser; in Node, Deno and Bun the host's `util.types` sharpens the brands where pure JavaScript would have to throw an exception to find out.
 
 ---
 
 ## API
 
-41 functions: 27 wrappers, one per engine predicate, 6 accessors of kind, and 8 compositions (marked **+**). The `type-im` column names the engine method and the witness that decides.
+41 functions: 28 wrappers over the 27 engine predicates (`isbuf` gives two), 6 accessors of kind, and 7 compositions (marked **+**). The `type-im` column names the engine method and the witness that decides.
 
 ### 1 · Containers — the brand decides
 | Function | type-im | `true` for |
@@ -172,7 +172,7 @@ Both packages can be used side by side; `type-ez` never shadows anything in the 
 
 | Command | Does |
 |---|---|
-| `npm test` | behavioral suite (`node --test`, zero dev dependencies) — against a second realm and Node's `util.types` |
+| `npm test` | behavioral suite (`node --test`, no test dependencies) — against a second realm (`vm`), Node's `util.types` as oracle, costumes, subclasses and revoked proxies |
 | `npm run types` | type-check the shipped declarations (`tsc --noEmit`) |
 
 ---
